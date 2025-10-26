@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Tamu Elegan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Buku Tamu</h1>
+    <p class="subtitle">Selamat datang! Silakan tinggalkan pesan atau kesan Anda.</p>
+
+    <form method="POST" action="">
+      <input type="text" name="nama" placeholder="Nama Anda" required>
+      <textarea name="pesan" placeholder="Tulis pesan atau kesan..." required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+
+    <h2>Pesan Pengunjung</h2>
+    {% if semua_pesan %}
+      {% for pesan in semua_pesan | reverse %}
+        <div class="message-card">
+          <strong>{{ pesan.nama }}</strong>
+          <p>{{ pesan.pesan }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="empty">Belum ada pesan. Jadilah yang pertama!</p>
+    {% endif %}
+  </div>
+</body>
+</html>
