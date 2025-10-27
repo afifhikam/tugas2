@@ -8,45 +8,16 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-<script>
-  const form = document.querySelector("#guestbook-form");
-  const status = document.querySelector("#form-status");
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault(); // Stop pengiriman default
-
-    const nama = document.querySelector("#nama").value.trim();
-    const pesan = document.querySelector("#pesan").value.trim();
-
-    if (!nama || !pesan) {
-      status.textContent = "Error: Nama dan pesan wajib diisi!";
-      status.style.color = "red";
-      return;
-    }
-
-    status.textContent = "Sukses! Pesan Anda akan dikirim.";
-    status.style.color = "green";
-
-    form.submit(); // Kirim form secara manual setelah validasi
-  });
-</script>
-
 <body>
   <div class="container">
     <h1>Buku Tamu</h1>
     <p class="subtitle">Selamat datang! Silakan tinggalkan pesan atau kesan Anda.</p>
 
-    <form method="POST" action="">
-      <input type="text" name="nama" placeholder="Nama Anda" required>
-      <textarea name="pesan" placeholder="Tulis pesan atau kesan..." required></textarea>
-      <button type="submit">Kirim</button>
-    </form>
-
     <form id="guestbook-form" method="POST" action="">
-      <input type="text" name="nama" id="nama" placeholder="Nama Anda" required>
-      <textarea name="pesan" id="pesan" placeholder="Tulis pesan atau kesan..." required></textarea>
+      <input type="text" id="nama" name="nama" placeholder="Nama Anda" />
+      <textarea id="pesan" name="pesan" placeholder="Tulis pesan atau kesan..."></textarea>
       <button type="submit">Kirim</button>
-      <p id="form-status"></p> <!-- Tambahan untuk feedback -->
+      <p id="form-status" class="form-status"></p>
     </form>
 
     <h2>Pesan Pengunjung</h2>
@@ -62,6 +33,28 @@
     {% endif %}
   </div>
 
+  <script>
+    const form = document.querySelector("#guestbook-form");
+    const status = document.querySelector("#form-status");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nama = document.querySelector("#nama").value.trim();
+      const pesan = document.querySelector("#pesan").value.trim();
+
+      if (!nama || !pesan) {
+        status.textContent = "Error: Nama dan pesan wajib diisi!";
+        status.style.color = "red";
+        return;
+      }
+
+      status.textContent = "Sukses! Pesan Anda akan dikirim.";
+      status.style.color = "green";
+
+      form.submit(); // Kirim form setelah validasi
+    });
+  </script>
 </body>
 
 </html>
