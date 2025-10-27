@@ -1,11 +1,36 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buku Tamu Elegan</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
+<script>
+  const form = document.querySelector("#guestbook-form");
+  const status = document.querySelector("#form-status");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); // Stop pengiriman default
+
+    const nama = document.querySelector("#nama").value.trim();
+    const pesan = document.querySelector("#pesan").value.trim();
+
+    if (!nama || !pesan) {
+      status.textContent = "Error: Nama dan pesan wajib diisi!";
+      status.style.color = "red";
+      return;
+    }
+
+    status.textContent = "Sukses! Pesan Anda akan dikirim.";
+    status.style.color = "green";
+
+    form.submit(); // Kirim form secara manual setelah validasi
+  });
+</script>
+
 <body>
   <div class="container">
     <h1>Buku Tamu</h1>
@@ -17,17 +42,26 @@
       <button type="submit">Kirim</button>
     </form>
 
+    <form id="guestbook-form" method="POST" action="">
+      <input type="text" name="nama" id="nama" placeholder="Nama Anda" required>
+      <textarea name="pesan" id="pesan" placeholder="Tulis pesan atau kesan..." required></textarea>
+      <button type="submit">Kirim</button>
+      <p id="form-status"></p> <!-- Tambahan untuk feedback -->
+    </form>
+
     <h2>Pesan Pengunjung</h2>
     {% if semua_pesan %}
-      {% for pesan in semua_pesan | reverse %}
-        <div class="message-card">
-          <strong>{{ pesan.nama }}</strong>
-          <p>{{ pesan.pesan }}</p>
-        </div>
-      {% endfor %}
+    {% for pesan in semua_pesan | reverse %}
+    <div class="message-card">
+      <strong>{{ pesan.nama }}</strong>
+      <p>{{ pesan.pesan }}</p>
+    </div>
+    {% endfor %}
     {% else %}
-      <p class="empty">Belum ada pesan. Jadilah yang pertama!</p>
+    <p class="empty">Belum ada pesan. Jadilah yang pertama!</p>
     {% endif %}
   </div>
+
 </body>
+
 </html>
